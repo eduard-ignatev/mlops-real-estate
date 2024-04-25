@@ -1,57 +1,65 @@
-mlops-real-estate
-==============================
+ ## MLOps Real Estate
 
-MLOps course project based on real estate data.
+![Project Overview](https://i.imgur.com/knkmZRF.png)
 
-Project Organization
-------------
+This is an end-to-end machine learning project about real estate price prediction with focus on MLOps practices to ensure scalability, maintainability, and continuous improvement. 
 
-    ├── LICENSE
-    ├── Makefile           <- Makefile with commands like `make data` or `make train`
-    ├── README.md          <- The top-level README for developers using this project.
-    ├── data
-    │   ├── external       <- Data from third party sources.
-    │   ├── interim        <- Intermediate data that has been transformed.
-    │   ├── processed      <- The final, canonical data sets for modeling.
-    │   └── raw            <- The original, immutable data dump.
-    │
-    ├── docs               <- A default Sphinx project; see sphinx-doc.org for details
-    │
-    ├── models             <- Trained and serialized models, model predictions, or model summaries
-    │
-    ├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-    │                         the creator's initials, and a short `-` delimited description, e.g.
-    │                         `1.0-jqp-initial-data-exploration`.
-    │
-    ├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-    │
-    ├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-    │   └── figures        <- Generated graphics and figures to be used in reporting
-    │
-    ├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-    │                         generated with `pip freeze > requirements.txt`
-    │
-    ├── setup.py           <- makes project pip installable (pip install -e .) so src can be imported
-    ├── src                <- Source code for use in this project.
-    │   ├── __init__.py    <- Makes src a Python module
-    │   │
-    │   ├── data           <- Scripts to download or generate data
-    │   │   └── make_dataset.py
-    │   │
-    │   ├── features       <- Scripts to turn raw data into features for modeling
-    │   │   └── build_features.py
-    │   │
-    │   ├── models         <- Scripts to train models and then use trained models to make
-    │   │   │                 predictions
-    │   │   ├── predict_model.py
-    │   │   └── train_model.py
-    │   │
-    │   └── visualization  <- Scripts to create exploratory and results oriented visualizations
-    │       └── visualize.py
-    │
-    └── tox.ini            <- tox file with settings for running tox; see tox.readthedocs.io
+###### Data Management:
+* Data pipelines automate data retrieval, cleaning, and transformation.
+* Data versioning with DVC ensures reproducibility and facilitates rollbacks if necessary.
 
+###### Model Development:
+* MLflow tracks experiments, allowing for comparison and analysis of different model iterations.
+* This facilitates the selection of the best performing model for deployment.
 
---------
+###### CI/CD Pipeline:
+* GitLab CI/CD running on a self-hosted runner automates the test, build, and deployment process.
+* A modern linter and formatter Ruff integrated in static tests to ensure consistent code style.
 
-<p><small>Project based on the <a target="_blank" href="https://drivendata.github.io/cookiecutter-data-science/">cookiecutter data science project template</a>. #cookiecutterdatascience</small></p>
+###### Model Serving:
+* A FastAPI service provides a performant and scalable API for real-time price predictions.
+* The service is containerized using GitLab container registry, enabling easy deployment across different environments.
+
+###### Monitoring:
+* Evidently monitors the model performance in real-time, detecting data drift that could impact the accuracy of the predictions.
+* Metrics are stored in a Prometheus time-series database for further analysis.
+* A Grafana dashboard visualizes these metrics, providing insights into model health.
+
+###### Load Testing:
+* Locust simulates production traffic on the model serving API, ensuring it can handle the expected load.
+
+**Note!** While this project demonstrates co-location of MLOps infrastructure and model serving on a single machine for simplicity, real-world deployments would typically involve separate environments for enhanced security, scalability, and maintainability.
+ ## Getting Started
+
+To get started with this project, you'll need a virtual server and to set up a GitLab runner. Detailed instructions on setting up the environment, sourcing data, and running the services are provided in the subsequent sections.
+ ### Installation
+
+1. Clone the repo
+   ```sh
+   git clone https://gitlab.com/course6123513/mlops-real-estate.git
+   ```
+2. Install packages
+   ```sh
+   pip install -r requirements.txt
+   ```
+3. Download [real estate data](https://www.kaggle.com/datasets/mrdaniilak/russia-real-estate-20182021) to  
+`data/raw/all_v2.csv`
+3. Set the following variables in repo settings and .env  
+`AWS_ACCESS_KEY_ID`, `AWS_S3_BUCKET`, `AWS_SECRET_ACCESS_KEY`, `GF_SECURITY_ADMIN_PASSWORD`, `GF_USERS_ALLOW_SIGN_UP`, `MLFLOW_S3_ENDPOINT_URL`, `MLFLOW_TRACKING_URI`, `POSTGRES_DB`, `POSTGRES_PASSWORD`, `POSTGRES_USER`
+4. Run the CI pipeline to start infrastructure containers
+
+ ## Usage
+
+1. Reproduce model training pipeline
+   ```sh
+   dvc repro
+   ```
+2. Select model for serving by alias in  
+`src/inference/app.py`
+
+ ## License
+
+Distributed under the MIT License. See [MIT License](https://opensource.org/licenses/MIT) for more information.
+ ## Contact
+
+Eduard Ignatev - [@eduard_visions](https://t.me/eduard_visions) - eduard.ignatev@outlook.com
