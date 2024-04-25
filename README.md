@@ -57,6 +57,10 @@ To get started with this project, you'll need a virtual server and to set up a G
 2. Select model for serving by alias in  
 `src/inference/app.py`
 
+ ## Load Test Demo
+ ![Test requests](https://i.imgur.com/0qHHgVc.gif)
+ ![Data drift dashboard](https://i.imgur.com/hN4hRXQ.gif)
+
  ## License
 
 Distributed under the MIT License. See [MIT License](https://opensource.org/licenses/MIT) for more information.
